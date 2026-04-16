@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Lagos Bistro | Premium Dining & Lounge, Abuja</title>
+  <!-- Google Fonts: Elegant + Modern -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (Free Icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0a0806;
+      color: #f5ede0;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scroll */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1e1a16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c9a03d;
+      border-radius: 10px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, .logo, .gold-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+    }
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 70px;
+      height: 3px;
+      background: linear-gradient(90deg, #d4af37, #b8860b);
+      border-radius: 4px;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .section-header h2:after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Gold accents */
+    .gold-border {
+      border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2rem;
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.5px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #d4af37, #b8860b);
+      color: #0a0806;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #e4bc4a, #c99e2a);
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(212, 175, 55, 0.4);
+      border-color: #ffdf8c;
+    }
+    .btn-outline {
+      border: 1.5px solid #d4af37;
+      color: #f5ede0;
+      background: transparent;
+    }
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.12);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+      border-color: #e4bc4a;
+    }
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 8, 6, 0.92);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      transition: all 0.3s;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #e9c468, #b8860b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #f5ede0;
+      font-weight: 500;
+      transition: 0.3s;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+      position: relative;
+    }
+    .nav-links a:after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #d4af37;
+      transition: 0.3s;
+    }
+    .nav-links a:hover:after {
+      width: 100%;
+    }
+    .nav-links a:hover {
+      color: #d4af37;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1600891964092-4316c288032e?w=1600&q=80') center/cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+    .hero-content {
+      max-width: 900px;
+    }
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+      animation: fadeInUp 0.8s ease-out;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+      animation: fadeInUp 0.8s 0.1s both;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s 0.2s both;
+    }
+
+    /* Common containers */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+    .section-dark {
+      background: #0f0c0a;
+    }
+    .section-brown {
+      background: #130f0c;
+    }
+
+    /* About grid */
+    .about-grid {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .about-text {
+      flex: 1;
+    }
+    .about-text p {
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #e6dfd3;
+    }
+    .about-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .highlight-item {
+      background: rgba(212, 175, 55, 0.08);
+      padding: 0.8rem 1.4rem;
+      border-radius: 40px;
+      border-left: 3px solid #d4af37;
+      font-weight: 500;
+    }
+
+    /* Menu Cards */
+    .menu-categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .menu-card {
+      background: #15110e;
+      border-radius: 28px;
+      padding: 1.8rem;
+      flex: 1 1 280px;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: 0 20px 35px -15px rgba(0,0,0,0.5);
+    }
+    .menu-card:hover {
+      transform: translateY(-10px);
+      border-color: #d4af37;
+      box-shadow: 0 25px 40px -12px rgba(212, 175, 55, 0.25);
+    }
+    .menu-card h3 {
+      font-size: 1.8rem;
+      color: #d4af37;
+      margin-bottom: 1.5rem;
+      border-left: 3px solid #d4af37;
+      padding-left: 1rem;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.7rem 0;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.3);
+    }
+    .menu-item span:first-child {
+      font-weight: 500;
+    }
+    .menu-item .price {
+      color: #d4af37;
+      font-weight: 600;
+    }
+
+    /* Experience Grid */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .exp-card {
+      background: #1e1916;
+      padding: 2rem 1.5rem;
+      border-radius: 28px;
+      text-align: center;
+      transition: 0.3s;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .exp-card i {
+      font-size: 2.8rem;
+      color: #d4af37;
+      margin-bottom: 1rem;
+    }
+    .exp-card h4 {
+      font-size: 1.5rem;
+      margin-bottom: 0.7rem;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 24px;
+      aspect-ratio: 1 / 0.9;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease, filter 0.4s;
+      filter: brightness(0.95);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.08);
+      filter: brightness(1.05);
+    }
+
+    /* Why choose */
+    .why-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .why-card {
+      background: #15110e;
+      border-radius: 24px;
+      padding: 1.8rem;
+      text-align: center;
+      flex: 1 1 200px;
+      transition: 0.25s;
+    }
+    .why-card i {
+      font-size: 2rem;
+      color: #d4af37;
+      margin-bottom: 1rem;
+    }
+
+    /* Testimonials */
+    .testimonial-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .testimonial {
+      background: #1a1613;
+      border-radius: 28px;
+      padding: 2rem;
+      max-width: 380px;
+      border-left: 5px solid #d4af37;
+    }
+    .testimonial i {
+      color: #d4af37;
+      font-size: 1.8rem;
+      margin-bottom: 0.8rem;
+    }
+    .testimonial p {
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+
+    /* Reservation + Contact */
+    .reserve-section {
+      background: linear-gradient(135deg, #0c0907, #1a130e);
+      border-radius: 40px;
+      padding: 2.5rem;
+      text-align: center;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+    }
+    .whatsapp-btn {
+      background: #25D366;
+      color: #0a0806;
+      font-weight: bold;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1.2rem;
+      gap: 12px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 50px;
+      transition: 0.2s;
+    }
+    .whatsapp-btn:hover {
+      background: #20b859;
+      transform: scale(1.02);
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+    }
+    .contact-details {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .contact-details div i {
+      margin-right: 10px;
+      color: #d4af37;
+    }
+
+    /* Footer */
+    footer {
+      background: #060504;
+      padding: 2rem 2rem 1.5rem;
+      text-align: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .social-links a {
+      color: #e6dfd3;
+      margin: 0 12px;
+      font-size: 1.3rem;
+      transition: 0.2s;
+    }
+    .social-links a:hover {
+      color: #d4af37;
+    }
+    .footer-bottom {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+      .nav-links {
+        flex-direction: column;
+        gap: 0.8rem;
+        text-align: center;
+      }
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      .hero-content p {
+        font-size: 1rem;
+      }
+      h2 {
+        font-size: 2rem;
+      }
+      .container {
+        padding: 2rem 1.2rem;
+      }
+      .about-grid {
+        flex-direction: column;
+      }
+      .menu-card {
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-buttons .btn {
+        width: 100%;
+        text-align: center;
+      }
+      .hero-buttons {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+    }
+
+    /* glow for gold */
+    .gold-glow {
+      transition: all 0.3s;
+    }
+    .btn-primary, .whatsapp-btn {
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar">
+    <div class="logo">LAGOS BISTRO</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Reserve</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Experience Lagos Vibes <br> in the Heart of Abuja</h1>
+      <p>Blend of local and international cuisine with a premium dining atmosphere — where every night is iconic.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary" id="reserveHeroBtn">🍾 Reserve a Table</a>
+        <a href="#menu" class="btn btn-outline">📖 View Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="container reveal">
+    <div class="about-grid">
+      <div class="about-text">
+        <h2>Lagos Soul, Abuja Elegance</h2>
+        <p>Lagos Bistro isn't just a restaurant — it's a cultural heartbeat. We bring the vibrant, high-energy spirit of Lagos Island to the sophisticated streets of Wuse 2, Abuja. A social sanctuary for the discerning, blending Afrocentric charm with global luxury.</p>
+        <p>From sunsets on our outdoor terrace to intimate indoor lounges, experience a symphony of music, handcrafted cocktails, and world-class cuisine. Whether it's a romantic date, birthday bash, or after-work unwind — we set the stage.</p>
+        <div class="about-highlights">
+          <span class="highlight-item">🎧 Live Music & DJs</span>
+          <span class="highlight-item">🌿 Indoor & Outdoor Seating</span>
+          <span class="highlight-item">🍸 Signature Cocktails</span>
+          <span class="highlight-item">🔥 Social Lounge Energy</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600&q=80" alt="Luxury dining interior" style="width:100%; border-radius: 28px; box-shadow: 0 20px 30px -10px black; border: 1px solid #d4af3740;">
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Highlights -->
+  <section id="menu" class="section-dark container reveal">
+    <div class="section-header">
+      <h2>Signature Selections</h2>
+      <p style="color:#cfc5b2">Curated for the connoisseur — bold, fresh, unforgettable.</p>
+    </div>
+    <div class="menu-categories">
+      <!-- Nigerian Specials -->
+      <div class="menu-card">
+        <h3>🇳🇬 Nigerian Specials</h3>
+        <div class="menu-item"><span>Jollof Rice (Grilled Chicken)</span><span class="price">₦8,500</span></div>
+        <div class="menu-item"><span>Ofada Rice & Ayamase Sauce</span><span class="price">₦7,200</span></div>
+        <div class="menu-item"><span>Suya Spiced Lamb Skewers</span><span class="price">₦6,500</span></div>
+        <div class="menu-item"><span>Afang Soup with Fresh Catfish</span><span class="price">₦9,000</span></div>
+      </div>
+      <!-- International Dishes -->
+      <div class="menu-card">
+        <h3>🌍 International Cuisine</h3>
+        <div class="menu-item"><span>Grilled Lamb Chops (Rosemary)</span><span class="price">₦14,500</span></div>
+        <div class="menu-item"><span>Truffle Wild Mushroom Pasta</span><span class="price">₦11,200</span></div>
+        <div class="menu-item"><span>Pan-Seared Salmon with Citrus</span><span class="price">₦15,000</span></div>
+        <div class="menu-item"><span>Wagyu Beef Burger (Truffle fries)</span><span class="price">₦12,800</span></div>
+      </div>
+      <!-- Cocktails & Drinks -->
+      <div class="menu-card">
+        <h3>🥂 Cocktails & Drinks</h3>
+        <div class="menu-item"><span>Lagos Mojito (Hibiscus & Rum)</span><span class="price">₦5,500</span></div>
+        <div class="menu-item"><span>Gold Rush Martini</span><span class="price">₦6,200</span></div>
+        <div class="menu-item"><span>Bistro Spritz (Prosecco Mix)</span><span class="price">₦7,000</span></div>
+        <div class="menu-item"><span>Afropolitan Old Fashioned</span><span class="price">₦6,800</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section class="container reveal">
+    <div class="section-header">
+      <h2>The Lagos Bistro Experience</h2>
+      <p>Where every moment becomes a memory</p>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card"><i class="fas fa-music"></i><h4>Live Music & DJs</h4><p>Afrobeat, R&B, and saxophone nights every weekend</p></div>
+      <div class="exp-card"><i class="fas fa-cocktail"></i><h4>Mixology Art</h4><p>Signature cocktails & premium champagne bar</p></div>
+      <div class="exp-card"><i class="fas fa-users"></i><h4>Social Hangout</h4><p>The ultimate spot to see and be seen</p></div>
+      <div class="exp-card"><i class="fas fa-camera-retro"></i><h4>Picture-Perfect</h4><p>Golden hour rooftop & aesthetic corners</p></div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="section-dark container reveal">
+    <div class="section-header">
+      <h2>Visual Chronicles</h2>
+      <p>Ambience, plates, moments — a feast for the eyes</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80" alt="Gourmet dish" loading="lazy"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=500&q=80" alt="Elegant interior" loading="lazy"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=500&q=80" alt="Cocktail bar" loading="lazy"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=80" alt="Delicious pizza" loading="lazy"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=500&q=80" alt="Suya and grill" loading="lazy"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500&q=80" alt="Dining with friends" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="container reveal">
+    <div class="section-header">
+      <h2>Why Abuja Chooses Us</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><i class="fas fa-crown"></i><h4>Premium Ambience</h4><p>Luxury interiors, mood lighting, VIP sections</p></div>
+      <div class="why-card"><i class="fas fa-concierge-bell"></i><h4>Flawless Service</h4><p>Attentive staff, curated hospitality</p></div>
+      <div class="why-card"><i class="fas fa-calendar-check"></i><h4>Perfect for Celebrations</h4><p>Birthdays, proposals, corporate events</p></div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section-brown container reveal">
+    <div class="section-header">
+      <h2>What Our Guests Say</h2>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial"><i class="fas fa-star-of-life"></i><p>"Lagos Bistro is a whole vibe — incredible food, top-notch service, and the best playlist in Abuja. Felt like being in a Dubai lounge!"</p><strong>— Adanna O.</strong></div>
+      <div class="testimonial"><i class="fas fa-champagne-glasses"></i><p>"Perfect date spot. The cocktails are art, and the live band made our anniversary unforgettable."</p><strong>— Michael & Tolu</strong></div>
+      <div class="testimonial"><i class="fas fa-utensils"></i><p>"Suya and Jollof were next-level. The outdoor terrace is gorgeous. New favorite spot in Wuse 2."</p><strong>— Zainab K.</strong></div>
+    </div>
+  </section>
+
+  <!-- Reservation / Contact Section -->
+  <section id="contact" class="container reveal">
+    <div class="reserve-section">
+      <h3 style="font-size: 2rem; color:#d4af37;">Secure Your Table</h3>
+      <p style="margin: 1rem auto; max-width: 550px;">Walk-ins welcome, but reservations guarantee the royal treatment. Book via WhatsApp now.</p>
+      <a href="https://wa.me/2349123456789?text=I%20would%20like%20to%20reserve%20a%20table%20at%20Lagos%20Bistro%20–%20premium%20dining%20for%20" target="_blank" class="btn whatsapp-btn" id="whatsappBookBtn">
+        <i class="fab fa-whatsapp"></i> Book via WhatsApp
+      </a>
+      <div class="contact-details">
+        <div><i class="fas fa-phone-alt"></i> +234 912 345 6789</div>
+        <div><i class="fas fa-map-marker-alt"></i> 7 Humbori Street, Wuse 2, Abuja</div>
+        <div><i class="far fa-clock"></i> Mon-Thu: 12pm–12am | Fri-Sat: 12pm–2am</div>
+      </div>
+      <p style="margin-top: 1rem; font-size: 0.9rem;">📍 Valet parking available | Dress code: Smart Elegant</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Lagos Bistro — A social experience, redefined.</p>
+      <p>Opening Hours: Daily 12PM - Late | Friday & Saturday till 2AM</p>
+      <p style="margin-top: 0.5rem;">Website by Kaltrix</p>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky navbar no extra style needed (position sticky already works)
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === "#" || targetId === "") return;
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          e.preventDefault();
+          targetElement.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Scroll reveal using Intersection Observer
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          revealObserver.unobserve(entry.target); // once revealed, stop observing
+        }
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -30px 0px" });
+    
+    revealElements.forEach(el => revealObserver.observe(el));
+    
+    // Pre-reveal any visible element on load (just in case)
+    window.addEventListener('load', () => {
+      revealElements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          el.classList.add('revealed');
+          revealObserver.unobserve(el);
+        }
+      });
+    });
+
+    // Additional: Hero buttons to contact section
+    const reserveBtn = document.getElementById('reserveHeroBtn');
+    if(reserveBtn) {
+      reserveBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+    // whatsapp button can be also used from multiple
+    const whatsappBtn = document.getElementById('whatsappBookBtn');
+    // Already has href, we ensure dynamic but also any additional "Reserve a Table" actions
+    // For any "Reserve a Table" also direct to contact section — but we already used.
+    const anyReserveCtas = document.querySelectorAll('.btn-primary[href="#contact"]');
+    anyReserveCtas.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Parallax feel: background hero fixed already.
+    // Subtle hover glow on cards - css handles it.
+
+    // small console log for performance
+    console.log("Lagos Bistro — Premium lifestyle destination ready");
+  </script>
+</body>
+</html> 

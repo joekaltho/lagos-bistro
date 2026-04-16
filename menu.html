@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Lagos Bistro | Premium Menu Selection</title>
+  <!-- Google Fonts: Elegant + Modern -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0a0806;
+      color: #f5ede0;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scroll */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1e1a16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c9a03d;
+      border-radius: 10px;
+    }
+
+    /* Typography */
+    h1, h2, h3, .logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #d4af37, #b8860b);
+      border-radius: 4px;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .section-header h2:after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Gold accents */
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.8rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #d4af37, #b8860b);
+      color: #0a0806;
+      box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #e4bc4a, #c99e2a);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+    }
+    .btn-outline {
+      border: 1.5px solid #d4af37;
+      color: #f5ede0;
+      background: transparent;
+    }
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 8, 6, 0.94);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #e9c468, #b8860b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #f5ede0;
+      font-weight: 500;
+      transition: 0.3s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      color: #d4af37;
+    }
+    .nav-links a.active {
+      color: #d4af37;
+      border-bottom: 2px solid #d4af37;
+      padding-bottom: 4px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    /* Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .filter-btn {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 0.7rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s;
+      color: #f5ede0;
+      font-family: 'Inter', sans-serif;
+    }
+    .filter-btn.active {
+      background: #d4af37;
+      color: #0a0806;
+      border-color: #d4af37;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.5);
+    }
+    .filter-btn:hover:not(.active) {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: #d4af37;
+    }
+
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .menu-card {
+      background: #15110e;
+      border-radius: 28px;
+      overflow: hidden;
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: 0 15px 25px -12px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+    }
+    .menu-card:hover {
+      transform: translateY(-8px);
+      border-color: #d4af37;
+      box-shadow: 0 25px 35px -12px rgba(212, 175, 55, 0.25);
+    }
+    .menu-img {
+      height: 180px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      background-color: #1f1b17;
+    }
+    .menu-img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #1f1a16, #110e0b);
+      color: #d4af37;
+      font-size: 2.8rem;
+    }
+    .menu-content {
+      padding: 1.5rem;
+    }
+    .menu-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+    .menu-title span:first-child {
+      font-family: 'Playfair Display', serif;
+    }
+    .price {
+      color: #d4af37;
+      font-weight: 700;
+      font-size: 1.3rem;
+      font-family: 'Inter', monospace;
+    }
+    .menu-desc {
+      color: #cbc3b2;
+      font-size: 0.9rem;
+      margin: 0.7rem 0 0.5rem;
+      line-height: 1.4;
+    }
+    .gold-dot {
+      width: 8px;
+      height: 8px;
+      background: #d4af37;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    /* CTA Section */
+    .reserve-cta {
+      background: linear-gradient(135deg, #0c0907, #1a130e);
+      border-radius: 40px;
+      padding: 2rem;
+      text-align: center;
+      margin: 2rem auto;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+    }
+    .whatsapp-btn {
+      background: #25D366;
+      color: #0a0806;
+      font-weight: bold;
+      border: none;
+      padding: 0.9rem 2rem;
+      font-size: 1.1rem;
+      gap: 12px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 50px;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+    .whatsapp-btn:hover {
+      background: #20b859;
+      transform: scale(1.02);
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+    }
+
+    /* Footer */
+    footer {
+      background: #060504;
+      padding: 2rem 2rem 1.5rem;
+      text-align: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      margin-top: 2rem;
+    }
+    .social-links a {
+      color: #e6dfd3;
+      margin: 0 12px;
+      font-size: 1.3rem;
+      transition: 0.2s;
+      display: inline-block;
+    }
+    .social-links a:hover {
+      color: #d4af37;
+    }
+    .footer-bottom {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+      .nav-links {
+        gap: 1.2rem;
+      }
+      .container {
+        padding: 2rem 1.2rem;
+      }
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+      .filter-btn {
+        padding: 0.5rem 1.2rem;
+        font-size: 0.8rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .menu-title {
+        font-size: 1.3rem;
+      }
+      .price {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar (same as homepage) -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">LAGOS BISTRO</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html" class="active">Menu</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#gallery">Gallery</a></li>
+      <li><a href="index.html#contact">Reserve</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Curated Menu</h2>
+        <p style="color:#cfc5b2;">Lagos-inspired flavours, international excellence & signature cocktails</p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-btn active" data-category="all">All Delicacies</button>
+        <button class="filter-btn" data-category="nigerian">🇳🇬 Nigerian Specials</button>
+        <button class="filter-btn" data-category="international">🌍 International Dishes</button>
+        <button class="filter-btn" data-category="drinks">🍸 Drinks & Cocktails</button>
+      </div>
+
+      <!-- Menu Grid -->
+      <div id="menuGrid" class="menu-grid"></div>
+    </div>
+
+    <!-- CTA WhatsApp Section -->
+    <div class="container">
+      <div class="reserve-cta">
+        <h3 style="font-size: 1.8rem; color:#d4af37;">Ready to indulge?</h3>
+        <p style="margin: 0.7rem 0 1.5rem;">Reserve your table now and experience the finest dining in Abuja.</p>
+        <a href="https://wa.me/2349123456789?text=I%20want%20to%20book%20a%20table%20at%20Lagos%20Bistro%20–%20viewed%20the%20premium%20menu" target="_blank" class="whatsapp-btn">
+          <i class="fab fa-whatsapp"></i> Reserve a Table via WhatsApp
+        </a>
+        <div style="margin-top: 1rem; font-size: 0.85rem;">📍 7 Humbori Street, Wuse 2, Abuja | Call: +234 912 345 6789</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Lagos Bistro — Where Flavours Meet Luxury</p>
+      <p>Opening Hours: Daily 12PM - Late | Friday & Saturday till 2AM</p>
+      <p>Website by Kaltrix</p>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- MENU DATABASE (with descriptions, prices, image placeholders) ----------
+    const menuItems = [
+      // Nigerian Specials
+      { id: 1, name: "Smoky Jollof Rice", description: "Classic one-pot rice with grilled chicken, fried plantains & secret Lagos spice blend.", price: "₦8,500", category: "nigerian", imageIcon: "fa-utensils" },
+      { id: 2, name: "Ofada Rice & Ayamase", description: "Local Ofada rice served with spicy green pepper sauce (Ayamase) and assorted meat.", price: "₦7,200", category: "nigerian", imageIcon: "fa-bowl-food" },
+      { id: 3, name: "Lagos Suya Platter", description: "Spiced beef suya skewers, onions, fresh tomatoes, and yaji dip.", price: "₦6,500", category: "nigerian", imageIcon: "fa-fire" },
+      { id: 4, name: "Afang Supreme", description: "Rich afang soup with fresh catfish, periwinkle, and assorted meat. Served with pounded yam or fufu.", price: "₦9,500", category: "nigerian", imageIcon: "fa-fish" },
+      // International Dishes
+      { id: 5, name: "Grilled Lamb Chops", description: "Rosemary & garlic marinated lamb chops, mint yogurt sauce, garlic mash.", price: "₦14,500", category: "international", imageIcon: "fa-drumstick-bite" },
+      { id: 6, name: "Black Truffle Pasta", description: "Wild mushroom cream sauce, parmesan crisp, fresh parsley and truffle oil.", price: "₦11,200", category: "international", imageIcon: "fa-mug-hot" },
+      { id: 7, name: "Pan-Seared Salmon", description: "Citrus butter sauce, asparagus, saffron rice & lemon zest.", price: "₦15,000", category: "international", imageIcon: "fa-fish" },
+      { id: 8, name: "Wagyu Beef Burger", description: "Wagyu patty, caramelized onions, brie cheese, truffle fries.", price: "₦12,800", category: "international", imageIcon: "fa-burger" },
+      // Drinks & Cocktails
+      { id: 9, name: "Lagos Mojito", description: "Hibiscus infused rum, fresh mint, lime, and sugar cane twist.", price: "₦5,500", category: "drinks", imageIcon: "fa-martini-glass-citrus" },
+      { id: 10, name: "Gold Rush Martini", description: "Premium vodka, passionfruit, gold flakes, prosecco finish.", price: "₦6,200", category: "drinks", imageIcon: "fa-champagne-glasses" },
+      { id: 11, name: "Bistro Spritz", description: "Aperol, prosecco, soda water, blood orange garnish — ultimate refreshment.", price: "₦7,000", category: "drinks", imageIcon: "fa-wine-glass" },
+      { id: 12, name: "Afropolitan Old Fashioned", description: "Bourbon, bitters, smoked honey, orange zest and a touch of hibiscus.", price: "₦6,800", category: "drinks", imageIcon: "fa-whiskey-glass" },
+      { id: 13, name: "Naija Punch", description: "Non-alcoholic: zobo, pineapple, ginger, lime & a hint of clove.", price: "₦3,500", category: "drinks", imageIcon: "fa-cup" },
+      { id: 14, name: "Luxury Champagne", description: "Moët & Chandon Brut – 750ml (perfect for celebrations).", price: "₦45,000", category: "drinks", imageIcon: "fa-glass-cheers" }
+    ];
+
+    // Function to render menu items based on selected category
+    function renderMenu(category) {
+      const grid = document.getElementById('menuGrid');
+      if (!grid) return;
+      
+      let filteredItems = menuItems;
+      if (category !== 'all') {
+        filteredItems = menuItems.filter(item => item.category === category);
+      }
+      
+      if (filteredItems.length === 0) {
+        grid.innerHTML = `<div style="text-align:center; grid-column:1/-1; padding:3rem;"><i class="fas fa-utensils" style="font-size:3rem; color:#d4af37;"></i><p style="margin-top:1rem;">No items in this category. Please try another.</p></div>`;
+        return;
+      }
+      
+      const cardsHTML = filteredItems.map(item => {
+        // Icon based placeholder
+        const iconClass = item.imageIcon || "fa-plate-wheat";
+        return `
+          <div class="menu-card">
+            <div class="menu-img">
+              <div class="menu-img-placeholder">
+                <i class="fas ${iconClass}" style="font-size: 3rem; color:#d4af37;"></i>
+              </div>
+            </div>
+            <div class="menu-content">
+              <div class="menu-title">
+                <span>${item.name}</span>
+                <span class="price">${item.price}</span>
+              </div>
+              <div class="menu-desc">
+                <span class="gold-dot"></span> ${item.description}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      
+      grid.innerHTML = cardsHTML;
+    }
+
+    // Active filter & event listeners
+    function initFilters() {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          // Update active class on buttons
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const category = btn.getAttribute('data-category');
+          renderMenu(category);
+        });
+      });
+    }
+    
+    // Render all on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMenu('all');
+      initFilters();
+      
+      // Smooth scroll for any anchor (if any nav link points to index sections)
+      const allLinks = document.querySelectorAll('a[href^="index.html#"], a[href="#"]');
+      allLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          // only internal handling for index page links, but we keep consistent navigation
+          const href = link.getAttribute('href');
+          if (href && href.includes('index.html#')) {
+            e.preventDefault();
+            window.location.href = href;
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
